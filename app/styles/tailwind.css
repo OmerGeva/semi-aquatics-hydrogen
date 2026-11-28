@@ -1210,19 +1210,50 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 15px;
-    background: #fff;
-    color: #000;
-    border-bottom: 1px solid #e0e0e0;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
     z-index: 100;
   }
 
-  .saleBanner p {
-    margin: 0;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 14px;
-    text-align: center;
+  .saleBannerTrack {
+    display: flex;
+    width: max-content;
+  }
+
+  .saleBannerGroup {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .saleBannerGroup + .saleBannerGroup {
+    display: none;
+  }
+
+  .saleBannerItem {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .saleBannerItem::after {
+    content: '';
+    width: 3px;
+    height: 3px;
+    margin: 0 18px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .saleBannerGroup:first-child .saleBannerItem:last-child::after {
+    display: none;
   }
 
   .saleBannerSpacer {
@@ -1250,8 +1281,63 @@
       --sale-banner-height: 36px;
     }
 
-    .saleBanner p {
-      font-size: 11px;
+    /* narrow screens: the full line runs as a slow ticker */
+    .saleBanner {
+      justify-content: flex-start;
+    }
+
+    .saleBannerGroup + .saleBannerGroup {
+      display: flex;
+    }
+
+    .saleBannerGroup:first-child .saleBannerItem:last-child::after {
+      display: block;
+    }
+
+    .saleBannerItem {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+    }
+
+    .saleBannerTrack {
+      animation: saleBannerTicker 22s linear infinite;
+    }
+  }
+
+  @keyframes saleBannerTicker {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .saleBannerTrack {
+      animation: none;
+    }
+
+    .saleBanner {
+      justify-content: center;
+    }
+
+    .saleBannerGroup + .saleBannerGroup {
+      display: none;
+    }
+
+    .saleBannerItem {
+      font-size: 8.5px;
+      letter-spacing: 0.04em;
+    }
+
+    .saleBannerItem::after {
+      margin: 0 6px;
+    }
+
+    .saleBannerGroup:first-child .saleBannerItem:last-child::after {
+      display: none;
     }
   }
 
