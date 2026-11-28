@@ -1,7 +1,7 @@
 // Black Friday 2026 announcement bar. To remove after the sale: delete this
 // folder, its <SaleBanner /> line in layout.component.tsx and the
 // "Sale banner" block in tailwind.css.
-export const SALE_BANNER_TEXT = 'Black Friday. Up to 60% off everything. Ends Monday 11:59 pm ET.';
+export const SALE_BANNER_TEXT = 'Up to 60% off everything. Free US shipping over $125. Ends Monday.';
 
 const styles = {
   saleBanner: 'saleBanner',
